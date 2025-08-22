@@ -1,0 +1,228 @@
+<!-- PATH: frontend/src/app/features/assets/pages/asset-form.page.html -->
+
+<div class="form-container">
+ <mat-toolbar class="form-toolbar">
+   <button mat-icon-button (click)="goBack()">
+     <mat-icon>arrow_back</mat-icon>
+   </button>
+   <span>{{ isEditMode ? 'Editar Equipo' : 'Nuevo Equipo' }}</span>
+   <span class="spacer"></span>
+   <button mat-icon-button *ngIf="isEditMode && currentAsset" (click)="generateQR()">
+     <mat-icon>qr_code</mat-icon>
+   </button>
+ </mat-toolbar>
+
+ <mat-card class="form-card">
+   <mat-card-content>
+     <form [formGroup]="assetForm" (ngSubmit)="onSubmit()">
+
+       <!-- Información básica -->
+       <div class="form-section">
+         <h3>Información Básica</h3>
+
+         <div class="form-row">
+           <mat-form-field appearance="outline" class="full-width">
+             <mat-label>Nombre del equipo *</mat-label>
+             <input matInput formControlName="name" placeholder="Ej: Laptop Dell XPS">
+             <mat-error *ngIf="assetForm.get('name')?.hasError('required')">
+               El nombre es requerido
+             </mat-error>
+           </mat-form-field>
+         </div>
+
+         <div class="form-row">
+           <mat-form-field appearance="outline" class="half-width">
+             <mat-label>Tipo *</mat-label>
+             <mat-select formControlName="type">
+               <mat-option value="laptop">Laptop</mat-option>
+               <mat-option value="desktop">Desktop</mat-option>
+               <mat-option value="tablet">Tablet</mat-option>
+               <mat-option value="projector">Proyector</mat-option>
+               <mat-option value="camera">Cámara</mat-option>
+               <mat-option value="printer">Impresora</mat-option>
+               <mat-option value="monitor">Monitor</mat-option>
+               <mat-option value="other">Otro</mat-option>
+             </mat-select>
+             <mat-error *ngIf="assetForm.get('type')?.hasError('required')">
+               El tipo es requerido
+             </mat-error>
+           </mat-form-field>
+
+           <mat-form-field appearance="outline" class="half-width">
+             <mat-label>Número de serie *</mat-label>
+             <input matInput formControlName="serialNumber" placeholder="Ej: ABC123456">
+             <mat-error *ngIf="assetForm.get('serialNumber')?.hasError('required')">
+               El número de serie es requerido
+             </mat-error>
+           </mat-form-field>
+         </div>
+
+         <div class="form-row">
+           <mat-form-field appearance="outline" class="half-width">
+             <mat-label>Marca *</mat-label>
+             <input matInput formControlName="brand" placeholder="Ej: Dell">
+             <mat-error *ngIf="assetForm.get('brand')?.hasError('required')">
+               La marca es requerida
+             </mat-error>
+           </mat-form-field>
+
+           <mat-form-field appearance="outline" class="half-width">
+             <mat-label>Modelo *</mat-label>
+             <input matInput formControlName="model" placeholder="Ej: XPS 13">
+             <mat-error *ngIf="assetForm.get('model')?.hasError('required')">
+               El modelo es requerido
+             </mat-error>
+           </mat-form-field>
+         </div>
+       </div>
+
+       <!-- Estado y ubicación -->
+       <div class="form-section">
+         <h3>Estado y Ubicación</h3>
+
+         <div class="form-row">
+           <mat-form-field appearance="outline" class="half-width">
+             <mat-label>Estado</mat-label>
+             <mat-select formControlName="status">
+               <mat-option value="available">
+                 <mat-icon class="status-icon available">check_circle</mat-icon>
+                 Disponible
+               </mat-option>
+               <mat-option value="loaned">
+                 <mat-icon class="status-icon loaned">assignment</mat-icon>
+                 Prestado
+               </mat-option>
+               <mat-option value="maintenance">
+                 <mat-icon class="status-icon maintenance">build</mat-icon>
+                 En Mantenimiento
+               </mat-option>
+               <mat-option value="retired">
+                 <mat-icon class="status-icon retired">cancel</mat-icon>
+                 Retirado
+               </mat-option>
+             </mat-select>
+           </mat-form-field>
+
+           <mat-form-field appearance="outline" class="half-width">
+             <mat-label>Condición *</mat-label>
+             <mat-select formControlName="condition">
+               <mat-option value="excellent">
+                 <span class="condition-excellent">● Excelente</span>
+               </mat-option>
+               <mat-option value="good">
+                 <span class="condition-good">● Bueno</span>
+               </mat-option>
+               <mat-option value="fair">
+                 <span class="condition-fair">● Regular</span>
+               </mat-option>
+               <mat-option value="poor">
+                 <span class="condition-poor">● Malo</span>
+               </mat-option>
+             </mat-select>
+             <mat-error *ngIf="assetForm.get('condition')?.hasError('required')">
+               La condición es requerida
+             </mat-error>
+           </mat-form-field>
+         </div>
+
+         <div class="form-row">
+           <mat-form-field appearance="outline" class="full-width">
+             <mat-label>Ubicación *</mat-label>
+             <input matInput formControlName="location" placeholder="Ej: Oficina Principal, Aula 1">
+             <mat-icon matSuffix>location_on</mat-icon>
+             <mat-error *ngIf="assetForm.get('location')?.hasError('required')">
+               La ubicación es requerida
+             </mat-error>
+           </mat-form-field>
+         </div>
+       </div>
+
+       <!-- Fechas importantes -->
+       <div class="form-section">
+         <h3>Fechas Importantes</h3>
+
+         <div class="form-row">
+           <mat-form-field appearance="outline" class="half-width">
+             <mat-label>Fecha de compra *</mat-label>
+             <input matInput [matDatepicker]="purchasePicker" formControlName="purchaseDate">
+             <mat-datepicker-toggle matIconSuffix [for]="purchasePicker"></mat-datepicker-toggle>
+             <mat-datepicker #purchasePicker></mat-datepicker>
+             <mat-error *ngIf="assetForm.get('purchaseDate')?.hasError('required')">
+               La fecha de compra es requerida
+             </mat-error>
+           </mat-form-field>
+
+           <mat-form-field appearance="outline" class="half-width">
+             <mat-label>Vencimiento de garantía</mat-label>
+             <input matInput [matDatepicker]="warrantyPicker" formControlName="warrantyExpiry">
+             <mat-datepicker-toggle matIconSuffix [for]="warrantyPicker"></mat-datepicker-toggle>
+             <mat-datepicker #warrantyPicker></mat-datepicker>
+           </mat-form-field>
+         </div>
+       </div>
+
+       <!-- QR Code Preview (solo en modo edición) -->
+       <div class="form-section" *ngIf="isEditMode && currentAsset">
+         <h3>Código QR</h3>
+
+         <div class="qr-preview-container">
+           <div class="qr-preview" *ngIf="currentAsset.qrCode; else noQrCode">
+             <img [src]="currentAsset.qrCode" alt="Código QR del equipo" class="qr-image">
+             <div class="qr-actions">
+               <button type="button" mat-button color="primary" (click)="generateQR()">
+                 <mat-icon>refresh</mat-icon>
+                 Regenerar QR
+               </button>
+               <button type="button" mat-button (click)="downloadQR()">
+                 <mat-icon>download</mat-icon>
+                 Descargar
+               </button>
+               <button type="button" mat-button (click)="printQR()">
+                 <mat-icon>print</mat-icon>
+                 Imprimir
+               </button>
+             </div>
+           </div>
+
+           <ng-template #noQrCode>
+             <div class="no-qr-state">
+               <mat-icon>qr_code_2</mat-icon>
+               <p>No hay código QR generado</p>
+               <button type="button" mat-raised-button color="primary" (click)="generateQR()">
+                 <mat-icon>add</mat-icon>
+                 Generar Código QR
+               </button>
+             </div>
+           </ng-template>
+         </div>
+       </div>
+
+       <!-- Notas adicionales -->
+       <div class="form-section">
+         <h3>Información Adicional</h3>
+
+         <div class="form-row">
+           <mat-form-field appearance="outline" class="full-width">
+             <mat-label>Notas</mat-label>
+             <textarea matInput formControlName="notes" rows="4"
+               placeholder="Información adicional sobre el equipo..."></textarea>
+             <mat-icon matSuffix>notes</mat-icon>
+           </mat-form-field>
+         </div>
+       </div>
+
+       <!-- Botones de acción -->
+       <div class="form-actions">
+         <button type="button" mat-button (click)="goBack()">
+           Cancelar
+         </button>
+         <button type="submit" mat-raised-button color="primary"
+           [disabled]="assetForm.invalid || isLoading">
+           <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+           {{ isLoading ? 'Guardando...' : (isEditMode ? 'Actualizar' : 'Crear') }}
+         </button>
+       </div>
+     </form>
+   </mat-card-content>
+ </mat-card>
+</div>

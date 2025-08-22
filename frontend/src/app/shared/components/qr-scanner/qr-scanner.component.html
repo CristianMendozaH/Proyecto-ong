@@ -1,0 +1,128 @@
+<!-- PATH: frontend/src/app/shared/components/qr-scanner/qr-scanner.component.html -->
+
+<div class="qr-scanner-container">
+ <!-- Controles superiores -->
+ <div class="scanner-controls">
+   <div class="controls-left">
+     <button mat-icon-button (click)="toggleScanner()" [disabled]="!hasPermission">
+       <mat-icon>{{ isScanning ? 'stop' : 'play_arrow' }}</mat-icon>
+     </button>
+
+     <button mat-icon-button (click)="switchCamera()"
+       [disabled]="!hasPermission || availableCameras.length <= 1">
+       <mat-icon>flip_camera_android</mat-icon>
+     </button>
+
+     <button mat-icon-button (click)="toggleTorch()"
+       [disabled]="!hasPermission || !hasTorch">
+       <mat-icon>{{ torchEnabled ? 'flashlight_off' : 'flashlight_on' }}</mat-icon>
+     </button>
+   </div>
+
+   <div class="controls-right">
+     <mat-form-field appearance="outline" class="camera-select">
+       <mat-label>Cámara</mat-label>
+       <mat-select [(value)]="selectedCamera" (selectionChange)="onCameraChange($event)">
+         <mat-option *ngFor="let camera of availableCameras" [value]="camera.deviceId">
+           {{ camera.label || 'Cámara ' + (availableCameras.indexOf(camera) + 1) }}
+         </mat-option>
+       </mat-select>
+     </mat-form-field>
+   </div>
+ </div>
+
+ <!-- Estado de permisos -->
+ <div *ngIf="!hasPermission && !isLoading" class="permission-message">
+   <mat-icon>camera_alt</mat-icon>
+   <h3>Acceso a la cámara requerido</h3>
+   <p>Para escanear códigos QR, necesitamos acceso a tu cámara.</p>
+   <button mat-raised-button color="primary" (click)="requestPermission()">
+     <mat-icon>camera_alt</mat-icon>
+     Permitir acceso a la cámara
+   </button>
+ </div>
+
+ <!-- Scanner -->
+ <div class="scanner-viewport" [class.scanning]="isScanning && hasPermission">
+   <div *ngIf="isLoading" class="loading-overlay">
+     <mat-spinner></mat-spinner>
+     <p>Iniciando cámara...</p>
+   </div>
+
+   <zxing-scanner
+     #scanner
+     *ngIf="hasPermission && !showManualInput"
+     [device]="currentDevice"
+     [enable]="isScanning"
+     [formats]="allowedFormats"
+     [torch]="torchEnabled"
+     (scanSuccess)="onScanSuccess($event)"
+     (scanError)="onScanError($event)"
+     (camerasFound)="onCamerasFound($event)"
+     (camerasNotFound)="onCamerasNotFound()"
+     (permissionResponse)="onPermissionResponse($event)"
+     (hasDevices)="onHasDevices($event)">
+   </zxing-scanner>
+
+   <!-- Overlay de escaneo -->
+   <div *ngIf="hasPermission && isScanning" class="scan-overlay">
+     <div class="scan-frame">
+       <div class="corner top-left"></div>
+       <div class="corner top-right"></div>
+       <div class="corner bottom-left"></div>
+       <div class="corner bottom-right"></div>
+     </div>
+     <div class="scan-instruction">
+       <p>{{ scanInstruction }}</p>
+     </div>
+   </div>
+
+   <!-- Entrada manual como alternativa -->
+   <div *ngIf="showManualInput" class="manual-input">
+     <mat-form-field appearance="outline" class="full-width">
+       <mat-label>Código QR/Barcode</mat-label>
+       <input matInput [(ngModel)]="manualCode"
+         placeholder="Ingresa el código manualmente"
+         (keyup.enter)="processManualCode()">
+       <mat-icon matSuffix>qr_code</mat-icon>
+     </mat-form-field>
+     <div class="manual-actions">
+       <button mat-button (click)="toggleManualInput()">
+         <mat-icon>camera_alt</mat-icon>
+         Volver a escanear
+       </button>
+       <button mat-raised-button color="primary"
+         (click)="processManualCode()"
+         [disabled]="!manualCode">
+         <mat-icon>done</mat-icon>
+         Procesar
+       </button>
+     </div>
+   </div>
+ </div>
+
+ <!-- Controles inferiores -->
+ <div class="scanner-footer">
+   <button mat-button (click)="toggleManualInput()">
+     <mat-icon>keyboard</mat-icon>
+     {{ showManualInput ? 'Escanear' : 'Entrada manual' }}
+   </button>
+
+   <div class="scan-history" *ngIf="recentScans.length > 0">
+     <span class="history-label">Último escaneo:</span>
+     <span class="history-code">{{ recentScans[0].text }}</span>
+     <button mat-icon-button (click)="clearHistory()" matTooltip="Limpiar historial">
+       <mat-icon>clear</mat-icon>
+     </button>
+   </div>
+ </div>
+
+ <!-- Mensaje de error -->
+ <div *ngIf="errorMessage" class="error-message">
+   <mat-icon>error</mat-icon>
+   <span>{{ errorMessage }}</span>
+   <button mat-icon-button (click)="clearError()">
+     <mat-icon>close</mat-icon>
+   </button>
+ </div>
+</div>
