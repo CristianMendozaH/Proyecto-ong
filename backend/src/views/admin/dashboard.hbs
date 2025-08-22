@@ -1,0 +1,452 @@
+<!-- PATH: backend/src/views/admin/dashboard.hbs -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+   <h1 class="h3 mb-0">
+       <i class="fas fa-tachometer-alt me-2 text-primary"></i>
+       Dashboard Administrativo
+   </h1>
+   <div class="text-muted">
+       <i class="fas fa-clock me-1"></i>
+       <span id="currentTime"></span>
+   </div>
+</div>
+
+<!-- Métricas principales -->
+<div class="row mb-4">
+   <div class="col-xl-3 col-md-6 mb-4">
+       <div class="card border-left-primary shadow h-100 py-2">
+           <div class="card-body">
+               <div class="row no-gutters align-items-center">
+                   <div class="col mr-2">
+                       <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                           Total Activos
+                       </div>
+                       <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalAssets">
+                           <i class="fas fa-spinner fa-spin"></i>
+                       </div>
+                   </div>
+                   <div class="col-auto">
+                       <i class="fas fa-laptop fa-2x text-gray-300"></i>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </div>
+
+   <div class="col-xl-3 col-md-6 mb-4">
+       <div class="card border-left-success shadow h-100 py-2">
+           <div class="card-body">
+               <div class="row no-gutters align-items-center">
+                   <div class="col mr-2">
+                       <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                           Préstamos Activos
+                       </div>
+                       <div class="h5 mb-0 font-weight-bold text-gray-800" id="activeLoans">
+                           <i class="fas fa-spinner fa-spin"></i>
+                       </div>
+                   </div>
+                   <div class="col-auto">
+                       <i class="fas fa-handshake fa-2x text-gray-300"></i>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </div>
+
+   <div class="col-xl-3 col-md-6 mb-4">
+       <div class="card border-left-warning shadow h-100 py-2">
+           <div class="card-body">
+               <div class="row no-gutters align-items-center">
+                   <div class="col mr-2">
+                       <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                           Vencidos
+                       </div>
+                       <div class="h5 mb-0 font-weight-bold text-gray-800" id="overdueLoans">
+                           <i class="fas fa-spinner fa-spin"></i>
+                       </div>
+                   </div>
+                   <div class="col-auto">
+                       <i class="fas fa-exclamation-triangle fa-2x text-gray-300"></i>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </div>
+
+   <div class="col-xl-3 col-md-6 mb-4">
+       <div class="card border-left-info shadow h-100 py-2">
+           <div class="card-body">
+               <div class="row no-gutters align-items-center">
+                   <div class="col mr-2">
+                       <div class="text-xs font-weight-bold text-info text-uppercase mb-1">
+                           Mantenimientos Pendientes
+                       </div>
+                       <div class="h5 mb-0 font-weight-bold text-gray-800" id="pendingMaintenance">
+                           <i class="fas fa-spinner fa-spin"></i>
+                       </div>
+                   </div>
+                   <div class="col-auto">
+                       <i class="fas fa-tools fa-2x text-gray-300"></i>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </div>
+</div>
+
+<!-- Acciones rápidas -->
+<div class="row mb-4">
+   <div class="col-12">
+       <div class="card shadow">
+           <div class="card-header py-3">
+               <h6 class="m-0 font-weight-bold text-primary">
+                   <i class="fas fa-bolt me-2"></i>
+                   Acciones Rápidas
+               </h6>
+           </div>
+           <div class="card-body">
+               <div class="row">
+                   <div class="col-md-3 mb-3">
+                       <a href="#" class="btn btn-primary btn-block" id="newLoanBtn">
+                           <i class="fas fa-plus me-2"></i>
+                           Nuevo Préstamo
+                       </a>
+                   </div>
+                   <div class="col-md-3 mb-3">
+                       <a href="#" class="btn btn-success btn-block" id="processReturnBtn">
+                           <i class="fas fa-undo me-2"></i>
+                           Procesar Devolución
+                       </a>
+                   </div>
+                   <div class="col-md-3 mb-3">
+                       <a href="#" class="btn btn-info btn-block" id="newAssetBtn">
+                           <i class="fas fa-laptop me-2"></i>
+                           Registrar Activo
+                       </a>
+                   </div>
+                   <div class="col-md-3 mb-3">
+                       <a href="#" class="btn btn-warning btn-block" id="scheduleMaintenance">
+                           <i class="fas fa-tools me-2"></i>
+                           Programar Mantenimiento
+                       </a>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </div>
+</div>
+
+<!-- Tablas de resumen -->
+<div class="row">
+   <!-- Préstamos Recientes -->
+   <div class="col-lg-6 mb-4">
+       <div class="card shadow">
+           <div class="card-header py-3 d-flex justify-content-between align-items-center">
+               <h6 class="m-0 font-weight-bold text-primary">
+                   <i class="fas fa-list me-2"></i>
+                   Préstamos Recientes
+               </h6>
+               <a href="#" class="btn btn-sm btn-outline-primary">Ver Todos</a>
+           </div>
+           <div class="card-body">
+               <div class="table-responsive">
+                   <table class="table table-sm">
+                       <thead>
+                           <tr>
+                               <th>Usuario</th>
+                               <th>Equipo</th>
+                               <th>Vencimiento</th>
+                               <th>Estado</th>
+                           </tr>
+                       </thead>
+                       <tbody id="recentLoansTable">
+                           <tr>
+                               <td colspan="4" class="text-center">
+                                   <i class="fas fa-spinner fa-spin me-2"></i>
+                                   Cargando...
+                               </td>
+                           </tr>
+                       </tbody>
+                   </table>
+               </div>
+           </div>
+       </div>
+   </div>
+
+   <!-- Equipos que Requieren Atención -->
+   <div class="col-lg-6 mb-4">
+       <div class="card shadow">
+           <div class="card-header py-3 d-flex justify-content-between align-items-center">
+               <h6 class="m-0 font-weight-bold text-warning">
+                   <i class="fas fa-exclamation-triangle me-2"></i>
+                   Requieren Atención
+               </h6>
+               <a href="#" class="btn btn-sm btn-outline-warning">Ver Todos</a>
+           </div>
+           <div class="card-body">
+               <div class="table-responsive">
+                   <table class="table table-sm">
+                       <thead>
+                           <tr>
+                               <th>Código</th>
+                               <th>Tipo</th>
+                               <th>Problema</th>
+                               <th>Prioridad</th>
+                           </tr>
+                       </thead>
+                       <tbody id="attentionRequiredTable">
+                           <tr>
+                               <td colspan="4" class="text-center">
+                                   <i class="fas fa-spinner fa-spin me-2"></i>
+                                   Cargando...
+                               </td>
+                           </tr>
+                       </tbody>
+                   </table>
+               </div>
+           </div>
+       </div>
+   </div>
+</div>
+
+<!-- Alertas del Sistema -->
+<div class="row">
+   <div class="col-12">
+       <div class="card shadow">
+           <div class="card-header py-3">
+               <h6 class="m-0 font-weight-bold text-danger">
+                   <i class="fas fa-bell me-2"></i>
+                   Alertas del Sistema
+               </h6>
+           </div>
+           <div class="card-body">
+               <div id="systemAlerts">
+                   <div class="text-center">
+                       <i class="fas fa-spinner fa-spin me-2"></i>
+                       Verificando alertas...
+                   </div>
+               </div>
+           </div>
+       </div>
+   </div>
+</div>
+
+<style>
+.border-left-primary {
+   border-left: 0.25rem solid #4e73df !important;
+}
+
+.border-left-success {
+   border-left: 0.25rem solid #1cc88a !important;
+}
+
+.border-left-warning {
+   border-left: 0.25rem solid #f6c23e !important;
+}
+
+.border-left-info {
+   border-left: 0.25rem solid #36b9cc !important;
+}
+
+.text-xs {
+   font-size: 0.7rem;
+}
+
+.btn-block {
+   display: block;
+   width: 100%;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+   // Update current time
+   function updateTime() {
+       const now = new Date();
+       document.getElementById('currentTime').textContent = now.toLocaleString('es-GT');
+   }
+   updateTime();
+   setInterval(updateTime, 1000);
+
+   // Load dashboard data
+   loadDashboardData();
+
+   async function loadDashboardData() {
+       try {
+           // Get auth token
+           const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
+           if (!token) {
+               window.location.href = '/admin/login';
+               return;
+           }
+
+           const headers = {
+               'Authorization': `Bearer ${token}`,
+               'Content-Type': 'application/json'
+           };
+
+           // Load asset stats
+           try {
+               const assetResponse = await fetch('/api/assets/stats', { headers });
+               if (assetResponse.ok) {
+                   const assetData = await assetResponse.json();
+                   document.getElementById('totalAssets').textContent = assetData.total || 0;
+               }
+           } catch (error) {
+               document.getElementById('totalAssets').textContent = 'Error';
+           }
+
+           // Load loan stats
+           try {
+               const loanResponse = await fetch('/api/loans/stats', { headers });
+               if (loanResponse.ok) {
+                   const loanData = await loanResponse.json();
+                   document.getElementById('activeLoans').textContent = loanData.active || 0;
+                   document.getElementById('overdueLoans').textContent = loanData.overdue || 0;
+               }
+           } catch (error) {
+               document.getElementById('activeLoans').textContent = 'Error';
+               document.getElementById('overdueLoans').textContent = 'Error';
+           }
+
+           // Load maintenance stats
+           try {
+               const maintenanceResponse = await fetch('/api/maintenance/stats', { headers });
+               if (maintenanceResponse.ok) {
+                   const maintenanceData = await maintenanceResponse.json();
+                   document.getElementById('pendingMaintenance').textContent = maintenanceData.pending || 0;
+               }
+           } catch (error) {
+               document.getElementById('pendingMaintenance').textContent = 'Error';
+           }
+
+           // Load recent loans
+           loadRecentLoans(headers);
+
+           // Load system alerts
+           loadSystemAlerts(headers);
+
+       } catch (error) {
+           console.error('Error loading dashboard data:', error);
+       }
+   }
+
+   async function loadRecentLoans(headers) {
+       try {
+           const response = await fetch('/api/loans?limit=5', { headers });
+           if (response.ok) {
+               const data = await response.json();
+               const tableBody = document.getElementById('recentLoansTable');
+               
+               if (data.loans && data.loans.length > 0) {
+                   tableBody.innerHTML = data.loans.map(loan => `
+                       <tr>
+                           <td>${loan.userName}</td>
+                           <td>${loan.asset?.code || 'N/A'}</td>
+                           <td>${new Date(loan.dueDate).toLocaleDateString('es-GT')}</td>
+                           <td>
+                               <span class="badge badge-${getStatusColor(loan.status)}">
+                                   ${getStatusText(loan.status)}
+                               </span>
+                           </td>
+                       </tr>
+                   `).join('');
+               } else {
+                   tableBody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">No hay préstamos recientes</td></tr>';
+               }
+           }
+       } catch (error) {
+           document.getElementById('recentLoansTable').innerHTML = '<tr><td colspan="4" class="text-center text-danger">Error cargando datos</td></tr>';
+       }
+   }
+
+   async function loadSystemAlerts(headers) {
+       try {
+           const alertsContainer = document.getElementById('systemAlerts');
+           const alerts = [];
+
+           // Check overdue loans
+           const overdueResponse = await fetch('/api/loans/overdue', { headers });
+           if (overdueResponse.ok) {
+               const overdueData = await overdueResponse.json();
+               if (overdueData.count > 0) {
+                   alerts.push({
+                       type: 'danger',
+                       icon: 'fas fa-exclamation-triangle',
+                       message: `${overdueData.count} préstamo(s) vencido(s) requieren atención inmediata`
+                   });
+               }
+           }
+
+           // Check pending maintenance
+           const maintenanceResponse = await fetch('/api/maintenance?status=scheduled', { headers });
+           if (maintenanceResponse.ok) {
+               const maintenanceData = await maintenanceResponse.json();
+               const pendingToday = maintenanceData.maintenances?.filter(m => 
+                   new Date(m.scheduledAt).toDateString() === new Date().toDateString()
+               ).length || 0;
+               
+               if (pendingToday > 0) {
+                   alerts.push({
+                       type: 'warning',
+                       icon: 'fas fa-tools',
+                       message: `${pendingToday} mantenimiento(s) programado(s) para hoy`
+                   });
+               }
+           }
+
+           if (alerts.length === 0) {
+               alertsContainer.innerHTML = '<div class="text-success"><i class="fas fa-check-circle me-2"></i>No hay alertas en este momento</div>';
+           } else {
+               alertsContainer.innerHTML = alerts.map(alert => `
+                   <div class="alert alert-${alert.type} mb-2">
+                       <i class="${alert.icon} me-2"></i>
+                       ${alert.message}
+                   </div>
+               `).join('');
+           }
+
+       } catch (error) {
+           document.getElementById('systemAlerts').innerHTML = '<div class="text-danger">Error cargando alertas</div>';
+       }
+   }
+
+   function getStatusColor(status) {
+       switch (status) {
+           case 'active': return 'success';
+           case 'late': return 'danger';
+           case 'returned': return 'secondary';
+           default: return 'primary';
+       }
+   }
+
+   function getStatusText(status) {
+       switch (status) {
+           case 'active': return 'Activo';
+           case 'late': return 'Vencido';
+           case 'returned': return 'Devuelto';
+           default: return status;
+       }
+   }
+
+   // Quick action handlers
+   document.getElementById('newLoanBtn').addEventListener('click', (e) => {
+       e.preventDefault();
+       alert('Funcionalidad de nuevo préstamo - Próximamente');
+   });
+
+   document.getElementById('processReturnBtn').addEventListener('click', (e) => {
+       e.preventDefault();
+       alert('Funcionalidad de devolución - Próximamente');
+   });
+
+   document.getElementById('newAssetBtn').addEventListener('click', (e) => {
+       e.preventDefault();
+       alert('Funcionalidad de registro de activo - Próximamente');
+   });
+
+   document.getElementById('scheduleMaintenance').addEventListener('click', (e) => {
+       e.preventDefault();
+       alert('Funcionalidad de programar mantenimiento - Próximamente');
+   });
+});
+</script>

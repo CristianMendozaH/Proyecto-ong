@@ -1,0 +1,105 @@
+<!-- PATH: frontend/src/app/features/dashboard/dashboard.page.html -->
+
+<div class="dashboard-container">
+ <h1 class="dashboard-title">Dashboard - Sistema de Gestión de Equipos</h1>
+
+ <!-- Métricas principales -->
+ <mat-grid-list cols="4" rowHeight="120px" gutterSize="16px" class="metrics-grid">
+   <mat-grid-tile>
+     <mat-card class="metric-card">
+       <mat-card-content>
+         <div class="metric-content">
+           <mat-icon class="metric-icon assets-icon">devices</mat-icon>
+           <div class="metric-info">
+             <h2 class="metric-number">{{ metrics.totalAssets }}</h2>
+             <p class="metric-label">Total de Equipos</p>
+           </div>
+         </div>
+       </mat-card-content>
+     </mat-card>
+   </mat-grid-tile>
+
+   <mat-grid-tile>
+     <mat-card class="metric-card">
+       <mat-card-content>
+         <div class="metric-content">
+           <mat-icon class="metric-icon loans-icon">assignment</mat-icon>
+           <div class="metric-info">
+             <h2 class="metric-number">{{ metrics.activeLoans }}</h2>
+             <p class="metric-label">Préstamos Activos</p>
+           </div>
+         </div>
+       </mat-card-content>
+     </mat-card>
+   </mat-grid-tile>
+
+   <mat-grid-tile>
+     <mat-card class="metric-card">
+       <mat-card-content>
+         <div class="metric-content">
+           <mat-icon class="metric-icon maintenance-icon">build</mat-icon>
+           <div class="metric-info">
+             <h2 class="metric-number">{{ metrics.maintenancePending }}</h2>
+             <p class="metric-label">Mantenimiento Pendiente</p>
+           </div>
+         </div>
+       </mat-card-content>
+     </mat-card>
+   </mat-grid-tile>
+
+   <mat-grid-tile>
+     <mat-card class="metric-card">
+       <mat-card-content>
+         <div class="metric-content">
+           <mat-icon class="metric-icon available-icon">check_circle</mat-icon>
+           <div class="metric-info">
+             <h2 class="metric-number">{{ metrics.availableAssets }}</h2>
+             <p class="metric-label">Equipos Disponibles</p>
+           </div>
+         </div>
+       </mat-card-content>
+     </mat-card>
+   </mat-grid-tile>
+ </mat-grid-list>
+
+ <!-- Gráfico de préstamos vs devoluciones -->
+ <mat-card class="chart-card">
+   <mat-card-header>
+     <mat-card-title>Préstamos y Devoluciones por Mes</mat-card-title>
+     <mat-card-subtitle>Últimos 6 meses</mat-card-subtitle>
+   </mat-card-header>
+   <mat-card-content>
+     <div class="chart-container">
+       <canvas
+         baseChart
+         [data]="chartData"
+         [options]="chartOptions"
+         [type]="chartType">
+       </canvas>
+     </div>
+   </mat-card-content>
+ </mat-card>
+
+ <!-- Acciones rápidas -->
+ <mat-card class="actions-card">
+   <mat-card-header>
+     <mat-card-title>Acciones Rápidas</mat-card-title>
+   </mat-card-header>
+   <mat-card-content>
+     <div class="actions-grid">
+       <button mat-raised-button color="primary" routerLink="/assets">
+         <mat-icon>add</mat-icon>
+         Nuevo Equipo
+       </button>
+       <button mat-raised-button color="accent" routerLink="/loans">
+         <mat-icon>assignment_turned_in</mat-icon>
+         Registrar Préstamo
+       </button>
+       <button mat-raised-button color="warn" routerLink="/maintenance">
+         <mat-icon>build</mat-icon>
+         Programar Mantenimiento
+       </button>
+     </div>
+   </mat-card-content>
+ </mat-card>
+</div>
